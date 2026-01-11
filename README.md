@@ -22,4 +22,4 @@ check-collections /path/to/mint_list.json
 
 This creates a JSON file on the output showing each collection and what items are in it.
 
-The script requires a RPC node set in your Solana config file.
+The script requires a RPC node set in your Trezoa config file.

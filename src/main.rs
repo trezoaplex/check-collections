@@ -2,10 +2,10 @@ use anyhow::{anyhow, Result};
 use borsh::BorshDeserialize;
 use futures::future::select_all;
 use metaboss_lib::derive::derive_metadata_pda;
-use mpl_token_metadata::state::{Collection, Metadata};
+use tpl_token_metadata::state::{Collection, Metadata};
 use serde::{Deserialize, Serialize};
-use solana_client::rpc_client::RpcClient;
-use solana_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey};
+use trezoa_client::rpc_client::RpcClient;
+use trezoa_sdk::{commitment_config::CommitmentConfig, pubkey::Pubkey};
 use std::{
     cmp, collections::HashMap, env, fs::File, path::Path, str::FromStr, sync::Arc, time::Duration,
 };
@@ -16,9 +16,9 @@ const PARALLEL_LIMIT: usize = 50;
 async fn main() -> Result<()> {
     let args = env::args().collect::<Vec<_>>();
 
-    println!("Getting solana config");
-    let sol_config = parse_solana_config();
-    let sol_config = sol_config.ok_or_else(|| anyhow!("Failed to parse solana config"))?;
+    println!("Getting trezoa config");
+    let sol_config = parse_trezoa_config();
+    let sol_config = sol_config.ok_or_else(|| anyhow!("Failed to parse trezoa config"))?;
 
     let commitment = CommitmentConfig::from_str(&sol_config.commitment)?;
     let timeout = Duration::from_secs(300);
@@ -116,13 +116,13 @@ async fn get_mint_collection<'a>(
 }
 
 #[derive(Debug, Deserialize, Serialize)]
-pub struct SolanaConfig {
+pub struct TrezoaConfig {
     pub json_rpc_url: String,
     pub keypair_path: String,
     pub commitment: String,
 }
 
-pub fn parse_solana_config() -> Option<SolanaConfig> {
+pub fn parse_trezoa_config() -> Option<TrezoaConfig> {
     let home = if cfg!(unix) {
         env::var_os("HOME").expect("Coulnd't find UNIX home key.")
     } else if cfg!(windows) {
@@ -137,7 +137,7 @@ pub fn parse_solana_config() -> Option<SolanaConfig> {
 
     let config_path = Path::new(&home)
         .join(".config")
-        .join("solana")
+        .join("trezoa")
         .join("cli")
         .join("config.yml");
 
