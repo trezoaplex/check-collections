@@ -1370,27 +1370,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8ca99c4bd84eca5731338e4680d23f30ffd1a08233ef6656d918c444c69e878"
 dependencies = [
  "anyhow",
- "metaplex-token-metadata",
+ "trezoaplex-token-metadata",
  "retry",
  "serde",
  "trezoa-account-decoder",
  "trezoa-client",
  "trezoa-program",
  "trezoa-sdk",
- "spl-associated-token-account",
+ "tpl-associated-token-account",
  "tpl-token",
  "thiserror",
 ]
 
 [[package]]
-name = "metaplex-token-metadata"
+name = "trezoaplex-token-metadata"
 version = "0.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "abcc939f0afdc6db054b9998a1292d0a016244b382462e61cfc7c570624982cb"
 dependencies = [
  "arrayref",
  "borsh",
- "metaplex-token-vault",
+ "trezoaplex-token-vault",
  "num-derive",
  "num-traits",
  "trezoa-program",
@@ -1399,7 +1399,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "metaplex-token-vault"
+name = "trezoaplex-token-vault"
 version = "0.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a5211991ba3273df89cd5e0f6f558bc8d7453c87c0546f915b4a319e1541df33"
@@ -1463,7 +1463,7 @@ dependencies = [
  "num-traits",
  "shank",
  "trezoa-program",
- "spl-associated-token-account",
+ "tpl-associated-token-account",
  "tpl-token",
  "thiserror",
 ]
@@ -2459,7 +2459,7 @@ dependencies = [
  "trezoa-metrics",
  "trezoa-sdk",
  "trezoa-version",
- "spl-memo",
+ "tpl-memo",
  "thiserror",
  "tokio",
 ]
@@ -2842,8 +2842,8 @@ dependencies = [
  "trezoa-runtime",
  "trezoa-sdk",
  "trezoa-vote-program",
- "spl-associated-token-account",
- "spl-memo",
+ "tpl-associated-token-account",
+ "tpl-memo",
  "tpl-token",
  "thiserror",
 ]
@@ -2892,7 +2892,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e63cff320ae2c57904679ba7cb63280a3dc4613885beafb148ee7bf9aa9042d"
 
 [[package]]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "393e2240d521c3dd770806bff25c2c00d761ac962be106e14e22dd912007f428"
@@ -2902,7 +2902,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd0dc6f70db6bacea7ff25870b016a65ba1d1b6013536f08e4fd79a8f9005325"
